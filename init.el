@@ -1,8 +1,9 @@
+;;;  -*- lexical-binding: t; -*-
+
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 2)
 (setq-default indent-line-function 'insert-tab)
-
-; (setq rust-indent-offset 2) ;; rust
+(setq rust-indent-offset 2) ;; rust
 
 (global-display-line-numbers-mode)
 (add-to-list 'default-frame-alist '(font . "Fira Code 12"))
@@ -15,6 +16,8 @@
 (setq use-package-always-ensure t)
 
 (use-package rust-mode)
+
+(use-package php-mode)
 
 (use-package doom-themes
   :config (load-theme 'doom-moonlight t))
@@ -33,11 +36,11 @@
    (js-mode . lsp)
    (slint-mode . lsp)
    (python-mode . lsp)
+   (php-mode . lsp)
    (nasm-mode . lsp))
   :config
-  (add-to-list 'lsp-language-id-configuration '(nasm-mode . "nasm"))
+   (add-to-list 'lsp-language-id-configuration '(nasm-mode . "nasm"))
   :commands lsp)
-
 
 (use-package lsp-ui :commands lsp-ui-mode)
 
@@ -72,6 +75,10 @@
       company-idle-delay 0.0
       company-minimum-prefix-length 1
       lsp-idle-delay 0.1)
+
+(use-package pyvenv
+  :config
+  (pyvenv-mode 1))
 
 (setq backup-directory-alist '(("." . "~/.emacs.d/backups/")))
 

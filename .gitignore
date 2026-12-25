@@ -8,3 +8,8 @@ ido.last
 url/
 tree-sitter/
 tramp
+.dap-breakpoints
+eclipse.jdt.ls/
+envrc/
+lsp-cache/
+workspace/
